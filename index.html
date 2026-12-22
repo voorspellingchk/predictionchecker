@@ -221,7 +221,7 @@ header .cta{position:relative;z-index:1;margin-top:18px}
 </div></section>
 <section class="band" id="v-post" hidden><div class="wrap">
   <div class="tools"><h2 style="font-size:32px;flex:1 1 auto">Post</h2><div class="row" id="pfilters" style="margin:0"></div><label style="display:flex;flex-direction:row;gap:6px;align-items:center;font-size:15px"><input type="checkbox" id="psound" checked> Sound effects</label><label style="display:flex;flex-direction:row;gap:6px;align-items:center;font-size:15px" title="Slows the typing to speaking speed, so a voice-over reading the text fits the video"><input type="checkbox" id="pvopace"> Pace for voice-over</label></div>
-  <p class="note">Ready-made posts with an animated video (the claim is typed out, the chart draws itself, then the verdict stamp lands) or a still image. Press ▶ Play or click the picture to preview. Check the text, download the video or image, open X or Bluesky with the text filled in, attach the image and press Post. For Instagram: download the image and copy the caption. Put the source link in your first reply, not in the post itself. Then tick where you posted it.</p>
+  <p class="note">Ready-made posts with an animated video (the claim is typed out, the chart draws itself, then the verdict stamp lands) or a still image. Press ▶ Play or click the picture to preview. Check the text, download the video or image, open X or Bluesky with the text filled in, attach the image and press Post. For Instagram: download the image and copy the caption. Put the source link in your first reply, not in the post itself. Then tick that you posted it on X.</p>
   <div id="posts"></div>
 </div></section>
 <section class="band" id="v-nieuw" hidden><div class="wrap">
@@ -673,7 +673,7 @@ function postList(){
   return out.sort((x,y)=>y.date.localeCompare(x.date)||x.key.localeCompare(y.key));
 }
 const pst=k=>POSTS[pid(k)]||{};
-const pdone=s=>!!(s.x&&s.bsky&&s.ig);
+const pdone=s=>!!s.x;
 const ptext=o=>pst(o.key).text||o.text;
 function preply(o){const s=origSrc(o.p),c=o.kind==='prediction'?'':((o.c&&srcUrl(o.c))||(o.p.checks||[]).map(srcUrl).filter(Boolean).pop()||'');const L=[];if(s)L.push('Source of the prediction: '+s);if(c&&c!==s)L.push('Source of the check: '+c);return `${L.length?L.join('\n')+'\n\n':''}All checks: https://predictionchk.com`}
 
@@ -720,7 +720,7 @@ function pcardHtml(o,ag){const s=pst(o.key),t=ptext(o),k=esc(o.key),kd={predicti
       <a class="btn ghost" data-pb="${k}" href="${esc(burl(t))}" target="_blank" rel="noopener">Open in Bluesky ↗</a>
       <button class="ghost" data-pcopy="i:${k}">Instagram: copy caption</button><button class="ghost" data-pcopy="v:${k}" title="Text for a voice-over in CapCut, TikTok or Instagram">Copy voice-over text</button>
      </div>
-     <div class="pst"><label class="pplan">Planned for <input type="date" data-pplan="${k}" value="${esc(s.plan||'')}"> <select data-pptime="${k}"><option value="">time</option>${['07:30','08:00','12:30','17:00','20:30','21:30'].map(x=>`<option ${s.ptime===x?'selected':''}>${x}</option>`).join('')}</select></label>${[['x','X'],['bsky','Bluesky'],['ig','Instagram']].map(([f,lb])=>`<label><input type="checkbox" data-pmark="${f}|${k}" ${s[f]?'checked':''}> Posted on ${lb}${s[f]?` <span class="count">${fmt(s[f])}</span>`:''}</label>`).join('')}
+     <div class="pst"><label class="pplan">Planned for <input type="date" data-pplan="${k}" value="${esc(s.plan||'')}"> <select data-pptime="${k}"><option value="">time</option>${['07:30','08:00','12:30','17:00','20:30','21:30'].map(x=>`<option ${s.ptime===x?'selected':''}>${x}</option>`).join('')}</select></label><label><input type="checkbox" data-pmark="x|${k}" ${s.x?'checked':''}> Posted on X${s.x?` <span class="count">${fmt(s.x)}</span>`:''}</label>
       <button class="ghost" data-pskip="${k}">${s.skip?'Unskip':'Skip'}</button></div>
     </div></article>`}
 function post(){
